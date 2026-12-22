@@ -1,0 +1,9 @@
+{
+  "name": "scalix-hono-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": { "start": "node src/index.js" },
+  "dependencies": { "hono": "^4.6.0", "@hono/node-server": "^1.13.0" }
+}

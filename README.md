@@ -1,51 +1,50 @@
 # Scalix Cloud Examples
 
-Minimal, production-ready starter templates for deploying web apps, APIs, and Docker containers to **[Scalix Cloud](https://scalix.world)** using **Scalix Build** and **Scalix Run** (scale-to-zero, public HTTPS, automatic SSL, EU sovereign bare metal).
+Minimal, production-ready starter templates for deploying **16 languages & frameworks + AI agents** to **[Scalix Cloud](https://scalix.world)** using **Scalix Build** and **Scalix Run** (scale-to-zero, public HTTPS, automatic SSL, EU sovereign bare metal).
 
-No `render.yaml` or `fly.toml` required — **Scalix Build** auto-detects Node, Python, Go, Rust, and static sites directly from your repo (or builds your `Dockerfile` as-is) in an isolated ephemeral microVM.
+No `render.yaml` or `fly.toml` required — **Scalix Build** auto-detects Node, Python, Go, Rust, and static sites directly from your repo, and builds any other language from a standard `Dockerfile` in an isolated ephemeral microVM.
 
-## Templates
+## Zero-Dockerfile Templates (Auto-Detected by Scalix Build)
 
-| Template | Stack | Dockerfile Needed? | Database |
-|---|---|---|---|
-| [`fastapi-postgres/`](./fastapi-postgres) | Python 3.12 + FastAPI + Uvicorn | No (auto-detected) | ScalixNova Postgres (`DATABASE_URL`) |
-| [`nextjs-app/`](./nextjs-app) | Node 22 + Next.js | No (auto-detected) | Optional |
-| [`django-postgres/`](./django-postgres) | Python 3.12 + Django + Gunicorn | No (auto-detected) | ScalixNova Postgres (`DATABASE_URL`) |
-| [`go-api/`](./go-api) | Go 1.22 net/http | No (auto-detected) | Optional |
-| [`rust-axum/`](./rust-axum) | Rust + Axum | No (auto-detected) | Optional |
-| [`docker-custom/`](./docker-custom) | Custom `Dockerfile` | Yes | Optional |
+| Template | Stack | Database |
+|---|---|---|
+| [`fastapi-postgres/`](./fastapi-postgres) | Python 3.12 + FastAPI + Uvicorn | ScalixNova Postgres (`DATABASE_URL`) |
+| [`django-postgres/`](./django-postgres) | Python 3.12 + Django + Gunicorn | ScalixNova Postgres (`DATABASE_URL`) |
+| [`flask-api/`](./flask-api) | Python 3.12 + Flask + Gunicorn | Optional |
+| [`nextjs-app/`](./nextjs-app) | Node 22 + Next.js | Optional |
+| [`express-api/`](./express-api) | Node 22 + Express | Optional |
+| [`hono-api/`](./hono-api) | Node 22 + Hono | Optional |
+| [`astro-site/`](./astro-site) | Astro (static nginx build) | — |
+| [`static-site/`](./static-site) | Static HTML/CSS/JS (nginx) | — |
+| [`go-api/`](./go-api) | Go 1.22 `net/http` | Optional |
+| [`rust-axum/`](./rust-axum) | Rust + Axum | Optional |
 
-## Three Ways to Deploy
+## Dockerfile Templates (Any Language on Scalix Run)
 
-### 1. One-Command CLI Deploy
-```bash
-npm install -g scalix-cloud
-scalix-cloud login
-scalix-cloud deploy ./fastapi-postgres
-```
+| Template | Stack |
+|---|---|
+| [`bun-api/`](./bun-api) | TypeScript + Bun |
+| [`ruby-sinatra/`](./ruby-sinatra) | Ruby 3.3 + Sinatra (Puma) |
+| [`php-api/`](./php-api) | PHP 8.3 (Laravel / Native) |
+| [`java-spring-boot/`](./java-spring-boot) | Java 21 (JRE Alpine) |
+| [`dotnet-minimal-api/`](./dotnet-minimal-api) | C# / .NET 8 ASP.NET Core |
+| [`elixir-plug/`](./elixir-plug) | Elixir 1.17 + Bandit / Plug |
+| [`docker-custom/`](./docker-custom) | Custom non-root `Dockerfile` |
 
-### 2. Automated Git-Triggered CI/CD (Recommended for Production)
-Install the **Scalix GitHub App** in **Console → Project → Settings → Integrations**, then connect your repo so every push to `main` automatically builds and deploys:
-```bash
-curl -X POST https://api.scalix.world/v1/integrations \
-  -H "Authorization: Bearer $SCALIX_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "provider": "github",
-    "repo_url": "https://github.com/yourorg/your-app",
-    "branch_filter": "main",
-    "auto_build": true,
-    "auto_deploy": true,
-    "service_id": "svc_...",
-    "preview_enabled": true
-  }'
-```
+## AI Agent & MCP Templates
 
-### 3. Deploy from an AI Coding Agent (MCP)
-Connect any MCP client (Antigravity, Claude Code, VS Code, Cursor, Codex) to `https://api.scalix.world/v1/mcp` (OAuth 2.1 or API key) and ask it to run `scalix_build_create` → `scalix_run_deploy` → `scalix_domain_add`.
+| Template | Description |
+|---|---|
+| [`gemini-mcp-cloud-agent/`](./gemini-mcp-cloud-agent) | Gemini API (`google-genai`) + Scalix Cloud MCP (`https://api.scalix.world/v1/mcp`) autonomous deployment notebook |
 
-## Docs & Links
-- [Scalix Build Docs](https://docs.scalix.world/build)
-- [Scalix Run Deployment Docs](https://docs.scalix.world/run/deployments)
-- [ScalixNova Serverless Postgres](https://docs.scalix.world/database)
-- [Scalix Cloud MCP (`world.scalix/cloud`)](https://github.com/scalixworld/scalix-cloud-mcp)
+## Four Ways to Deploy
+
+1. **One-Command CLI:** `npm install -g scalix-cloud && scalix-cloud deploy ./fastapi-postgres`
+2. **GitHub Actions Marketplace:** `uses: scalixworld/deploy-action@v1` ([Marketplace](https://github.com/marketplace/actions/deploy-to-scalix-cloud))
+3. **Automated Git-Triggered CI/CD:** Connect via the **Scalix GitHub App** + `POST /v1/integrations` (`auto_build: true`, `auto_deploy: true`)
+4. **AI Coding Agents (MCP):** Connect Antigravity, Claude Code, VS Code, Cursor, or Codex to `https://api.scalix.world/v1/mcp` (`world.scalix/cloud`)
+
+## Links
+- [Scalix Build Docs](https://docs.scalix.world/build) · [Scalix Run Docs](https://docs.scalix.world/run/deployments)
+- [Terraform Provider (`scalixworld/scalix`)](https://registry.terraform.io/providers/scalixworld/scalix/latest)
+- [SDKs: TypeScript, Python & Rust (`crates.io/crates/scalix-sdk`)](https://github.com/scalixworld/scalix-world-sdk)
